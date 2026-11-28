@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: sunoseva-backend
+    ports:
+      - "8000:8000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:-local-development-only-change-me}
+      COOKIE_SECURE: "false"
+      DATABASE_PATH: /data/sunoseva.db
+    volumes:
+      - sunoseva_data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: sunoseva-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  sunoseva_data:
