@@ -1,8 +1,24 @@
 {
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://suno-seva.vercel.app/api/:path*"
+      "source": "/api/complaints",
+      "destination": "https://suno-seva.vercel.app/api/complaints/"
+    },
+    {
+      "source": "/api/complaints/",
+      "destination": "https://suno-seva.vercel.app/api/complaints/"
+    },
+    {
+      "source": "/api/complaints/:path*",
+      "destination": "https://suno-seva.vercel.app/api/complaints/:path*"
+    },
+    {
+      "source": "/api/auth/:path*",
+      "destination": "https://suno-seva.vercel.app/api/auth/:path*"
+    },
+    {
+      "source": "/api/health",
+      "destination": "https://suno-seva.vercel.app/api/health"
     },
     {
       "source": "/(.*)",
