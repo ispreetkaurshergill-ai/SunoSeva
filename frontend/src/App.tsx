@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import "./index.css";
 
-const API = "http://localhost:8000";
+const API = import.meta.env.PROD ? "" : "http://localhost:8000";
 
 const translations: Record<string, Record<string, string>> = {
   en: {
